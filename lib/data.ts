@@ -34,6 +34,7 @@ export const roles = [
 
 export const marquee = [
   "React", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3",
+  "Tailwind CSS", "Bootstrap", "PHP", "Laravel", "MySQL",
   "Framer Motion", "Responsive Design", "Dark Mode", "RTL & i18n",
   "Accessibility", "Performance",
 ];
@@ -76,7 +77,8 @@ export const process = [
 ];
 
 export const skills = [
-  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3"] },
+  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"] },
+  { group: "Backend & Database", items: ["PHP", "Laravel", "SQL", "MySQL", "XAMPP"] },
   { group: "Motion & UI", items: ["Framer Motion", "Responsive design", "Dark / Light themes", "RTL support", "Accessibility"] },
   { group: "Tools", items: ["Git", "GitHub", "VS Code", "Figma", "Vercel"] },
 ];
