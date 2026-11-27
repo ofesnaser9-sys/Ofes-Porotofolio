@@ -554,7 +554,7 @@ html.directors .progress { top: var(--bar); }
 
 /* ===== Lite mode: phones, touch devices, low-power devices ===== */
 html.lite body::after { display: none; }                         /* full-screen noise filter is costly */
-html.lite .aurora, html.lite .particles, html.lite .hero-spot, html.lite .gyro, html.lite .reveal-layer, html.lite .orbit, html.lite .hero-streak { display: none; }
+html.lite .aurora, html.lite .hero-spot, html.lite .gyro, html.lite .reveal-layer, html.lite .orbit, html.lite .hero-streak { display: none; }
 html.lite .scene i { will-change: auto; }
 html.lite .scene-a { background: radial-gradient(circle, color-mix(in srgb, var(--sc1) 20%, transparent), transparent 60%); }
 html.lite .scene-b { display: none; }
@@ -743,3 +743,14 @@ html.lite .msheet-bg { background: rgba(0,0,0,.5); }
 html.lite .sphere-wrap { background: var(--surface); }
 html.lite .noise, html.lite .grain { display: none; }
 html.lite * { scroll-behavior: auto; }
+
+/* ===== v11: keep the effects, cut their cost ===== */
+/* aurora: soft radial gradients instead of a huge animated blur() + blend-mode (much cheaper on the GPU) */
+.aurora { filter: none; opacity: .75; }
+.aurora i { mix-blend-mode: normal; background: radial-gradient(circle, var(--accent) 0%, transparent 66%); }
+.aurora i:nth-child(1) { width: 70vw; height: 70vw; left: -22vw; top: -26vw; }
+.aurora i:nth-child(2) { width: 58vw; height: 58vw; right: -18vw; top: 4vh; background: radial-gradient(circle, #6d28d9 0%, transparent 66%); }
+.aurora i:nth-child(3) { width: 46vw; height: 46vw; left: 28vw; bottom: -22vw; background: radial-gradient(circle, #0ea5e9 0%, transparent 66%); }
+[data-theme="light"] .aurora { opacity: .45; }
+[data-theme="light"] .aurora i { mix-blend-mode: normal; }
+html.lite .particles { display: block; opacity: .9; }
