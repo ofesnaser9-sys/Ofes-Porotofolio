@@ -16,7 +16,7 @@ export default function Loader() {
     let seen = false;
     try { seen = sessionStorage.getItem("ofes-seen") === "1"; } catch (e) {}
     const lite = root.classList.contains("lite");
-    const min = reduce ? 250 : seen ? 500 : lite ? 1100 : 1800;
+    const min = reduce ? 250 : seen ? 400 : lite ? 700 : 1800;
     document.body.style.overflow = "hidden";
 
     let ready = false;

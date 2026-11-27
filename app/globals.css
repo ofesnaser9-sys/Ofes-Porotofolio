@@ -735,3 +735,11 @@ html.lite .knot3d { display: none; }
   .dock { transition: bottom .4s var(--ease); }
   .mbar-on .dock { bottom: calc(74px + env(safe-area-inset-bottom)); }
 }
+
+/* ===== v10: light mode is the default ===== */
+html.lite .msheet, html.lite .mbar, html.lite .msheet-bg { backdrop-filter: none; -webkit-backdrop-filter: none; }
+html.lite .msheet, html.lite .mbar { background: var(--surface); }
+html.lite .msheet-bg { background: rgba(0,0,0,.5); }
+html.lite .sphere-wrap { background: var(--surface); }
+html.lite .noise, html.lite .grain { display: none; }
+html.lite * { scroll-behavior: auto; }

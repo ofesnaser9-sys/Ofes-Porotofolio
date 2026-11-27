@@ -4,7 +4,6 @@ import { ArrowRight, Mail } from "lucide-react";
 import Magnetic from "./Magnetic";
 import Roll from "./Roll";
 import ParticleField from "./ParticleField";
-import Knot3D from "./Knot3D";
 import { profile, roles } from "../lib/data";
 import { discover } from "../lib/discover";
 import { toast } from "../lib/theme";
@@ -208,7 +207,6 @@ export default function Hero() {
       <div className="hero-bg" />
       <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <ParticleField />
-      <Knot3D />
       <div className="hero-spot" />
       <div className="hero-streak" aria-hidden="true" />
       <div className="container hero-stage">

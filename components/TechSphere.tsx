@@ -35,7 +35,9 @@ export default function TechSphere() {
       return { label, x: Math.cos(th) * r, y, z: Math.sin(th) * r };
     });
 
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const lite = root.classList.contains("lite");
+    const dpr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 2);
+    let tick = 0;
     let w = 0, h = 0, raf = 0, visible = true;
     let rx = 0.25, ry = 0, vx = 0, vy = 0.004, dragging = false, lx = 0, ly = 0;
     let px = -999, py = -999;
@@ -77,14 +79,13 @@ export default function TechSphere() {
         ctx.font = `600 ${on ? size + 2 : size}px ${font}`;
         const tw = ctx.measureText(q.it.label).width, ph = size + 14, pw = tw + 22;
         ctx.globalAlpha = on ? 1 : 0.18 + 0.82 * depth;
-        pill(ctx, q.x - pw / 2, q.y - ph / 2, pw, ph);
-        ctx.fillStyle = on ? accent : text;
-        ctx.globalAlpha *= on ? 0.22 : 0.07;
-        ctx.fill();
-        ctx.globalAlpha = on ? 1 : 0.18 + 0.82 * depth;
-        ctx.strokeStyle = on ? accent : text;
-        ctx.lineWidth = 1;
-        ctx.save(); ctx.globalAlpha *= on ? 0.9 : 0.16; ctx.stroke(); ctx.restore();
+        if (!lite || on) {
+          pill(ctx, q.x - pw / 2, q.y - ph / 2, pw, ph);
+          ctx.fillStyle = on ? accent : text;
+          ctx.globalAlpha *= on ? 0.22 : 0.07;
+          ctx.fill();
+          ctx.globalAlpha = on ? 1 : 0.18 + 0.82 * depth;
+        }
         ctx.fillStyle = on ? accent : text;
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText(q.it.label, q.x, q.y + 0.5);
@@ -95,6 +96,7 @@ export default function TechSphere() {
     const frame = () => {
       raf = requestAnimationFrame(frame);
       if (!visible || document.hidden) return;
+      if (lite && (tick++ & 1)) return; // ~30fps on light mode
       if (!dragging) {
         vx *= 0.95; vy += (0.004 - vy) * 0.02;
         ry += vy; rx += vx;

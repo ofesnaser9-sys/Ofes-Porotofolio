@@ -41,7 +41,7 @@ export const viewport: Viewport = {
 
 // Runs before paint: theme, a "js" flag (so intro states only apply when scripts run) and a safety net
 // that reveals the page even if the loader never finishes.
-const initScript = `try{var d=document.documentElement;d.classList.add('js');var m=matchMedia;if(m('(max-width: 820px)').matches||m('(hover: none)').matches||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4)d.classList.add('lite');d.dataset.theme=localStorage.getItem('theme')||'dark';setTimeout(function(){d.dataset.ready='1'},7000)}catch(e){}`;
+const initScript = `try{var d=document.documentElement;d.classList.add('js');if(location.search.indexOf('full')<0)d.classList.add('lite');d.dataset.theme=localStorage.getItem('theme')||'dark';setTimeout(function(){d.dataset.ready='1'},7000)}catch(e){}`;
 
 const jsonLd = {
   "@context": "https://schema.org",
