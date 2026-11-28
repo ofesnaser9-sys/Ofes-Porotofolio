@@ -26,7 +26,7 @@ export default function ParticleField() {
     }));
     const px = new Float32Array(COUNT), py = new Float32Array(COUNT), pz = new Float32Array(COUNT), pp = new Float32Array(COUNT);
 
-    let w = 0, h = 0, raf = 0, visible = true, tick = 0, col = "#f0294f";
+    let w = 0, h = 0, raf = 0, visible = true, tick = 0, col = "#c98a52";
     let ay = 0, offY = 0, offX = 0, tx = 0, ty = 0;
 
     const readColor = () => { col = getComputedStyle(root).getPropertyValue("--accent").trim() || col; if (reduce) draw(); };

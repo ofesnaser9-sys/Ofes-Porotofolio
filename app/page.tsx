@@ -13,6 +13,7 @@ import BigWord from "../components/BigWord";
 import Footer from "../components/Footer";
 import ProjectDetail from "../components/ProjectDetail";
 import MobileBar from "../components/MobileBar";
+import GlobalTilt from "../components/GlobalTilt";
 
 export default function Home() {
   return (
@@ -36,6 +37,7 @@ export default function Home() {
       </main>
       <Footer />
       <MobileBar />
+      <GlobalTilt />
     </>
   );
 }

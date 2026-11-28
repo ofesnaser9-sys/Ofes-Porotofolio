@@ -6,9 +6,9 @@ import { sound } from "../lib/sound";
 import { discover, discoveries, found } from "../lib/discover";
 
 const sets = [
-  { n: "Crimson", a: "#f0294f", h: "#ff4a6b", s: "rgba(240,41,79,.14)" },
-  { n: "Violet", a: "#8b5cf6", h: "#a78bfa", s: "rgba(139,92,246,.15)" },
-  { n: "Cyan", a: "#06b6d4", h: "#22d3ee", s: "rgba(6,182,212,.15)" },
+  { n: "Caramel", a: "#c98a52", h: "#dda26a", s: "rgba(201,138,82,.15)" },
+  { n: "Copper", a: "#c4622d", h: "#d97a45", s: "rgba(196,98,45,.15)" },
+  { n: "Amber", a: "#c8923a", h: "#dba856", s: "rgba(200,146,58,.15)" },
 ];
 
 function setAccent(i: number) {

@@ -1,4 +1,5 @@
 "use client";
+import Cube3D from "./Cube3D";
 import { useState } from "react";
 import { Mail, Phone, MessageCircle, Copy, ArrowUpRight, Check } from "lucide-react";
 import Reveal from "./Reveal";
@@ -32,6 +33,7 @@ export default function Contact() {
   return (
     <section id="contact" className="contact" data-scene="contact">
       <div className="container">
+        <Cube3D />
         <Reveal>
           <div className="eyebrow" style={{ justifyContent: "center" }}>06 / Contact</div>
           <h2 className="title">

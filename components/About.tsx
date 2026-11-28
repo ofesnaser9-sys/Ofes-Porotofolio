@@ -1,4 +1,5 @@
 "use client";
+import Cube3D from "./Cube3D";
 import { useEffect, useState } from "react";
 import Reveal from "./Reveal";
 import SpotlightCard from "./SpotlightCard";
@@ -27,6 +28,7 @@ export default function About() {
   return (
     <section id="about" data-scene="about">
       <div className="container">
+        <Cube3D />
         <Reveal>
           <div className="eyebrow">01 / About</div>
           <h2 className="title">

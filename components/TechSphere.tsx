@@ -41,7 +41,7 @@ export default function TechSphere() {
     let w = 0, h = 0, raf = 0, visible = true;
     let rx = 0.25, ry = 0, vx = 0, vy = 0.004, dragging = false, lx = 0, ly = 0;
     let px = -999, py = -999;
-    let text = "#fff", accent = "#f0294f", font = "ui-sans-serif, system-ui, sans-serif";
+    let text = "#fff", accent = "#c98a52", font = "ui-sans-serif, system-ui, sans-serif";
 
     const readTheme = () => {
       const cs = getComputedStyle(root);
