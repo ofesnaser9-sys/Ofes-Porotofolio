@@ -857,3 +857,8 @@ html.mfx .aurora, html.mfx .gyro { display: none; }
 @keyframes gyrosway { from { transform: rotateY(-7deg) rotateX(4deg); } to { transform: rotateY(7deg) rotateX(-4deg); } }
 @media (prefers-reduced-motion: reduce) { .gyro { animation: none; } }
 html.lite .gyro, html.lite .orbit, html.lite .reveal-layer, html.mfx .gyro, html.mfx .orbit, html.mfx .reveal-layer { display: none; }
+
+
+/* ===== v16: same look, less work ===== */
+.is-off, .is-off *, .is-off *::before, .is-off *::after, html.tab-hidden *, html.tab-hidden *::before, html.tab-hidden *::after { animation-play-state: paused !important; }
+.hero { contain: paint; }   /* the hero already clips its overflow; this also isolates its repaints */

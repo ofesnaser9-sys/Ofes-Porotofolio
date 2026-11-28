@@ -16,6 +16,7 @@ import MobileBar from "../components/MobileBar";
 import GlobalTilt from "../components/GlobalTilt";
 import MobileFX from "../components/MobileFX";
 import PerfGuard from "../components/PerfGuard";
+import PauseOffscreen from "../components/PauseOffscreen";
 
 export default function Home() {
   return (
@@ -42,6 +43,7 @@ export default function Home() {
       <GlobalTilt />
       <MobileFX />
       <PerfGuard />
+      <PauseOffscreen />
     </>
   );
 }
