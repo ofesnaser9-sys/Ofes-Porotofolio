@@ -813,7 +813,7 @@ html.mfx h2.title.m3d.in { transform: none; }
 /* photo: tilt + glare + depth while scrolling */
 html.mfx .tilt3d .photo { transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .2s ease-out; }
 html.mfx .photo::after { display: block; }
-html.mfx .photo-wrap { touch-action: pan-y; transform: translate3d(0, calc(var(--hs, 0) * -28px), 0) scale(calc(1 - var(--hs, 0) * .07)); }
+html.mfx .photo-wrap { touch-action: pan-y; }
 html.mfx .gyro { display: block; }
 html.mfx .aurora { display: block; opacity: .55; }
 html.mfx .chip { animation: chipfloat 5s ease-in-out infinite alternate; }
@@ -830,3 +830,22 @@ html.mfx .deco3d.l { transform-origin: top left; left: 1%; right: auto; }
 @keyframes tappulse { from { transform: scale(.15); opacity: .9; } to { transform: scale(1); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) { html.mfx .m3d { opacity: 1; transform: none; transition: none; } html.mfx .chip { animation: none; } }
+
+/* ===== v14: performance pass ===== */
+/* 1. no full-screen grain overlay, no blur-behind anywhere (both force heavy repaints) */
+body::after { display: none !important; }
+*, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.nav-inner { background: color-mix(in srgb, var(--bg) 94%, transparent); }
+.chip, .photo-tag, .dock-btn, .accent-switch, .msheet, .mbar { background: color-mix(in srgb, var(--surface) 96%, transparent); }
+.msheet-bg { background: rgba(0,0,0,.55); }
+.palette-bg { background: rgba(0,0,0,.6); }
+/* 2. backdrop: single static light, no animated colour transitions, no scroll-driven repaint */
+.scene { transition: none; }
+.scene-b { display: none; }
+.aurora i { animation: none; }
+/* 3. the CSS cube: desktop only, never on phones */
+html.mfx .deco3d, html.mfx .deco3d.l { display: none; }
+html.mfx .chip { animation: none; }
+html.mfx .aurora, html.mfx .gyro { display: none; }
+/* 4. let the browser skip painting what is off-screen */
+.footer { content-visibility: auto; contain-intrinsic-size: auto 420px; }

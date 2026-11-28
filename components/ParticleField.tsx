@@ -15,9 +15,9 @@ export default function ParticleField() {
     const root = document.documentElement;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lite = root.classList.contains("lite");
-    const dpr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 2);
-    const COUNT = lite ? 62 : 110;
-    const LINK = lite ? 0.5 : 0.46;
+    const dpr = Math.min(devicePixelRatio || 1, 1.25);
+    const COUNT = lite ? 40 : 70;
+    const LINK = lite ? 0.55 : 0.5;
 
     const pts: P[] = Array.from({ length: COUNT }, () => ({
       x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() * 2 - 1,
@@ -50,18 +50,21 @@ export default function ParticleField() {
         px[i] = mx + x1 * k * R * 0.62; py[i] = my + y1 * k * R * 0.62; pz[i] = z2; pp[i] = k;
       }
       ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = 0.8;
-      // links between neighbours (3D distance), fainter at the back
-      for (let i = 0; i < COUNT; i++)
-        for (let j = i + 1; j < COUNT; j++) {
-          const a = pts[i], b = pts[j];
-          const dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
-          const d2 = dx * dx + dy * dy + dz * dz;
-          if (d2 < LINK * LINK) {
+      // links between neighbours, batched into 3 depth buckets (one stroke each instead of one per line)
+      for (let bk = 0; bk < 3; bk++) {
+        ctx.beginPath();
+        for (let i = 0; i < COUNT; i++)
+          for (let j = i + 1; j < COUNT; j++) {
+            const a = pts[i], b = pts[j];
+            const dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
+            if (dx * dx + dy * dy + dz * dz >= LINK * LINK) continue;
             const depth = ((pz[i] + pz[j]) * 0.5 + 1) / 2;
-            ctx.globalAlpha = (1 - Math.sqrt(d2) / LINK) * (0.06 + 0.2 * depth);
-            ctx.beginPath(); ctx.moveTo(px[i], py[i]); ctx.lineTo(px[j], py[j]); ctx.stroke();
+            if (Math.min(2, Math.floor(depth * 3)) !== bk) continue;
+            ctx.moveTo(px[i], py[i]); ctx.lineTo(px[j], py[j]);
           }
-        }
+        ctx.globalAlpha = 0.07 + bk * 0.07;
+        ctx.stroke();
+      }
       // dots: bigger and brighter when closer to the camera
       for (let i = 0; i < COUNT; i++) {
         const depth = (pz[i] + 1) / 2;
@@ -74,7 +77,7 @@ export default function ParticleField() {
     const frame = () => {
       raf = requestAnimationFrame(frame);
       if (!visible || document.hidden) return;
-      if (lite && (tick++ & 1)) return;
+      if ((lite || root.classList.contains("lite")) && (tick++ & 1)) return;
       ay += 0.0018;
       offY += (tx * 0.5 - offY) * 0.04;
       offX += (ty * 0.35 - offX) * 0.04;

@@ -36,34 +36,33 @@ export default function MobileFX() {
     const clamp = (v: number) => Math.max(-1, Math.min(1, v));
     const onOrient = (e: DeviceOrientationEvent) => {
       if (touching || e.gamma == null) return;
-      tx = clamp(e.gamma / 30); ty = clamp(((e.beta ?? 50) - 50) / 30);
+      tx = clamp(e.gamma / 30); ty = clamp(((e.beta ?? 50) - 50) / 30); kick();
     };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
     const paint = () => {
-      raf = requestAnimationFrame(paint);
+      raf = 0;
       if (!heroVisible || document.hidden) return;
-      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
-      if (Math.abs(tx - cx) < 0.002 && Math.abs(ty - cy) < 0.002 && !touching) return;
+      cx += (tx - cx) * 0.1; cy += (ty - cy) * 0.1;
+      if (Math.abs(tx - cx) > 0.003 || Math.abs(ty - cy) > 0.003) raf = requestAnimationFrame(paint);
       if (wrap) {
         wrap.style.setProperty("--rx", `${(-cy * 11).toFixed(2)}deg`);
         wrap.style.setProperty("--ry", `${(cx * 13).toFixed(2)}deg`);
         wrap.style.setProperty("--gx", `${((cx + 1) / 2) * 100}%`);
       }
-      if (hero) { hero.style.setProperty("--px", cx.toFixed(3)); hero.style.setProperty("--py", cy.toFixed(3)); }
     };
     const touchTilt = (e: PointerEvent) => {
       if (!wrap || e.pointerType === "mouse") return;
       const r = wrap.getBoundingClientRect();
-      tx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2); ty = clamp(((e.clientY - r.top) / r.height - 0.5) * 2);
+      tx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2); ty = clamp(((e.clientY - r.top) / r.height - 0.5) * 2); kick();
     };
     const touchStart = (e: PointerEvent) => { if (e.pointerType !== "mouse") { touching = true; touchTilt(e); } };
-    const touchEnd = () => { touching = false; tx = 0; ty = 0; };
+    const touchEnd = () => { touching = false; tx = 0; ty = 0; kick(); };
     if (wrap) {
       wrap.addEventListener("pointerdown", touchStart); wrap.addEventListener("pointermove", touchTilt, { passive: true });
       wrap.addEventListener("pointerup", touchEnd); wrap.addEventListener("pointercancel", touchEnd);
     }
     const hio = hero ? new IntersectionObserver(([e]) => (heroVisible = e.isIntersecting)) : null;
     if (hero && hio) hio.observe(hero);
-    raf = requestAnimationFrame(paint);
 
     // gyroscope: Android just works; iOS needs a permission prompt from a tap
     const D: any = (window as any).DeviceOrientationEvent;
@@ -79,7 +78,12 @@ export default function MobileFX() {
     let sr = 0;
     const onScroll = () => {
       if (sr) return;
-      sr = requestAnimationFrame(() => { sr = 0; root.style.setProperty("--hs", Math.min(1, scrollY / innerHeight).toFixed(3)); });
+      sr = requestAnimationFrame(() => {
+        sr = 0;
+        if (!wrap || scrollY > innerHeight * 1.2) return;
+        const t = Math.min(1, scrollY / innerHeight);
+        wrap.style.translate = `0 ${(-t * 28).toFixed(1)}px`; wrap.style.scale = String((1 - t * 0.07).toFixed(3));
+      });
     };
     addEventListener("scroll", onScroll, { passive: true });
 

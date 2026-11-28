@@ -38,6 +38,7 @@ export default function TechSphere() {
     const lite = root.classList.contains("lite");
     const dpr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 2);
     let tick = 0;
+    const base = new Map<string, number>();
     let w = 0, h = 0, raf = 0, visible = true;
     let rx = 0.25, ry = 0, vx = 0, vy = 0.004, dragging = false, lx = 0, ly = 0;
     let px = -999, py = -999;
@@ -48,6 +49,7 @@ export default function TechSphere() {
       text = cs.getPropertyValue("--text").trim() || text;
       accent = cs.getPropertyValue("--accent").trim() || accent;
       font = getComputedStyle(document.body).fontFamily || font;
+      ctx.font = `600 12px ${font}`; labels.forEach((l) => base.set(l, ctx.measureText(l).width));
       if (reduce) draw();
     };
     const resize = () => {
@@ -77,7 +79,7 @@ export default function TechSphere() {
         const size = Math.round((12 + 6 * depth) * (w < 420 ? 0.9 : 1));
         const on = i === hot;
         ctx.font = `600 ${on ? size + 2 : size}px ${font}`;
-        const tw = ctx.measureText(q.it.label).width, ph = size + 14, pw = tw + 22;
+        const tw = (base.get(q.it.label) || 60) * ((on ? size + 2 : size) / 12), ph = size + 14, pw = tw + 22;
         ctx.globalAlpha = on ? 1 : 0.18 + 0.82 * depth;
         if (!lite || on) {
           pill(ctx, q.x - pw / 2, q.y - ph / 2, pw, ph);
@@ -96,7 +98,7 @@ export default function TechSphere() {
     const frame = () => {
       raf = requestAnimationFrame(frame);
       if (!visible || document.hidden) return;
-      if (lite && (tick++ & 1)) return; // ~30fps on light mode
+      if (tick++ & 1) return; // ~30fps: plenty for a slow sphere
       if (!dragging) {
         vx *= 0.95; vy += (0.004 - vy) * 0.02;
         ry += vy; rx += vx;

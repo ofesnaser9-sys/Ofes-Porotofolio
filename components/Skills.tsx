@@ -1,5 +1,4 @@
 "use client";
-import Cube3D from "./Cube3D";
 import Reveal from "./Reveal";
 import SpotlightCard from "./SpotlightCard";
 import TechSphere from "./TechSphere";
@@ -9,7 +8,6 @@ export default function Skills() {
   return (
     <section id="skills" data-scene="skills">
       <div className="container">
-        <Cube3D />
         <Reveal>
           <div className="eyebrow">05 / Skills</div>
           <h2 className="title">

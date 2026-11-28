@@ -15,6 +15,7 @@ import ProjectDetail from "../components/ProjectDetail";
 import MobileBar from "../components/MobileBar";
 import GlobalTilt from "../components/GlobalTilt";
 import MobileFX from "../components/MobileFX";
+import PerfGuard from "../components/PerfGuard";
 
 export default function Home() {
   return (
@@ -40,6 +41,7 @@ export default function Home() {
       <MobileBar />
       <GlobalTilt />
       <MobileFX />
+      <PerfGuard />
     </>
   );
 }

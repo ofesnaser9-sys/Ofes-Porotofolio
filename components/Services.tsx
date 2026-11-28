@@ -1,5 +1,4 @@
 "use client";
-import Cube3D from "./Cube3D";
 import { Layers, Code, Globe, Zap } from "lucide-react";
 import Reveal from "./Reveal";
 import SpotlightCard from "./SpotlightCard";
@@ -11,7 +10,6 @@ export default function Services() {
   return (
     <section id="services" data-scene="services">
       <div className="container">
-        <Cube3D side="l" />
         <Reveal>
           <div className="eyebrow">02 / Services</div>
           <h2 className="title">

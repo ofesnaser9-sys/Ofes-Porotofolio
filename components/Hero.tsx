@@ -162,39 +162,46 @@ function Avatar() {
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
 
-  // Shared pointer state for the whole scene: --px/--py (-1..1, smoothed), --hx/--hy (px), --la (rim light angle).
+  // Shared pointer state for the scene: --px/--py (-1..1, smoothed), --hx/--hy (px), --la (rim light angle).
+  // The loop only runs while the values are still settling (no always-on rAF, no idle wander): every
+  // write here restyles the whole hero, so doing it 60x per second forever was the heaviest thing on the page.
   useEffect(() => {
     const el = ref.current!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("lite");
-    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, visible = true, pointer = false, t0 = performance.now();
+    if (reduce) return;
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, visible = true;
+    let last: PointerEvent | null = null;
     const photo = () => el.querySelector(".photo-wrap") as HTMLElement | null;
 
     const frame = () => {
-      raf = requestAnimationFrame(frame);
+      raf = 0;
       if (!visible || document.hidden) return;
-      if (!pointer) { const t = (performance.now() - t0) / 1000; tx = Math.sin(t * 0.5) * 0.35; ty = Math.cos(t * 0.37) * 0.25; }
-      cx += (tx - cx) * 0.07; cy += (ty - cy) * 0.07;
+      cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
       el.style.setProperty("--px", cx.toFixed(3));
       el.style.setProperty("--py", cy.toFixed(3));
+      if (last) {
+        const r = el.getBoundingClientRect(), e = last; last = null;
+        el.style.setProperty("--hx", `${e.clientX - r.left}px`);
+        el.style.setProperty("--hy", `${e.clientY - r.top}px`);
+        const p = photo();
+        if (p) {
+          const b = p.getBoundingClientRect();
+          const ang = Math.atan2(e.clientY - (b.top + b.height / 2), e.clientX - (b.left + b.width / 2)) * (180 / Math.PI) + 90;
+          el.style.setProperty("--la", `${ang.toFixed(1)}deg`);
+        }
+      }
+      if (Math.abs(tx - cx) > 0.003 || Math.abs(ty - cy) > 0.003) raf = requestAnimationFrame(frame);
     };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
     const move = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
-      pointer = true;
       tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
       ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      el.style.setProperty("--hx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--hy", `${e.clientY - r.top}px`);
-      const p = photo();
-      if (p) {
-        const b = p.getBoundingClientRect();
-        const a = Math.atan2(e.clientY - (b.top + b.height / 2), e.clientX - (b.left + b.width / 2)) * (180 / Math.PI) + 90;
-        el.style.setProperty("--la", `${a.toFixed(1)}deg`);
-      }
+      last = e; kick();
     };
-    const leave = () => { pointer = false; t0 = performance.now(); };
+    const leave = () => { tx = 0; ty = 0; kick(); };
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
     io.observe(el);
-    if (!reduce) raf = requestAnimationFrame(frame);
     el.addEventListener("pointermove", move, { passive: true });
     el.addEventListener("pointerleave", leave);
     return () => { cancelAnimationFrame(raf); io.disconnect(); el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave); };
