@@ -2,7 +2,7 @@
 export default function Cube3D({ side = "r" }: { side?: "l" | "r" }) {
   return (
     <div className={`deco3d ${side === "l" ? "l" : ""}`} aria-hidden="true">
-      <div className="ring" /><div className="ring r2" />
+      <div className="cring" /><div className="cring c2" />
       <div className="cube"><i /><i /><i /><i /><i /><i /></div>
     </div>
   );

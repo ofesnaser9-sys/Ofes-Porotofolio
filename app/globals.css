@@ -792,13 +792,13 @@ h2.title { text-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 38%, transparen
 .cube i:nth-child(3) { transform: rotateY(90deg) translateZ(50px); } .cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(50px); }
 .cube i:nth-child(5) { transform: rotateX(90deg) translateZ(50px); } .cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(50px); }
 .cube { inset: calc(50% - 50px); width: 100px; height: 100px; }
-.ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); transform-style: preserve-3d; animation: ringspin 14s linear infinite; }
-.ring.r2 { inset: 14px; animation-duration: 20s; animation-direction: reverse; border-color: color-mix(in srgb, var(--a2) 80%, transparent); }
+.cring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); transform-style: preserve-3d; animation: ringspin 14s linear infinite; }
+.cring.c2 { inset: 14px; animation-duration: 20s; animation-direction: reverse; border-color: color-mix(in srgb, var(--a2) 80%, transparent); }
 @keyframes cubespin { from { transform: rotateX(-20deg) rotateY(0); } to { transform: rotateX(340deg) rotateY(360deg); } }
 @keyframes ringspin { from { transform: rotateX(72deg) rotateZ(0); } to { transform: rotateX(72deg) rotateZ(360deg); } }
 @media (max-width: 960px) { .deco3d { display: none; } }
 html.lite .deco3d { display: none; }
-@media (prefers-reduced-motion: reduce) { .cube, .ring { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cube, .cring { animation: none; } }
 
 /* ===== v13: phone motion layer (class "mfx" is added by MobileFX on touch devices) ===== */
 .deco3d.l { right: auto; left: 2%; }
@@ -849,3 +849,11 @@ html.mfx .chip { animation: none; }
 html.mfx .aurora, html.mfx .gyro { display: none; }
 /* 4. let the browser skip painting what is off-screen */
 .footer { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+
+
+/* ===== v15: desktop gets the photo hover + spinning 3D rings back; phones get none of it ===== */
+/* gentle idle sway of the ring gyroscope (compositor-only; replaces the old per-frame JS wander) */
+.gyro { animation: gyrosway 10s ease-in-out infinite alternate; }
+@keyframes gyrosway { from { transform: rotateY(-7deg) rotateX(4deg); } to { transform: rotateY(7deg) rotateX(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .gyro { animation: none; } }
+html.lite .gyro, html.lite .orbit, html.lite .reveal-layer, html.mfx .gyro, html.mfx .orbit, html.mfx .reveal-layer { display: none; }

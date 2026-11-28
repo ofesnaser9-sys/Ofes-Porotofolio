@@ -6,7 +6,8 @@ import { useEffect } from "react";
 export default function PerfGuard() {
   useEffect(() => {
     const root = document.documentElement;
-    if (root.classList.contains("lite")) return;
+    const phone = matchMedia("(max-width: 820px)").matches || matchMedia("(hover: none)").matches;
+    if (!phone || root.classList.contains("lite")) return; // desktops keep every effect
     let raf = 0, frames = 0, start = 0, timer: any;
     const loop = (t: number) => {
       if (!start) start = t;
