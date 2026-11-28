@@ -799,3 +799,34 @@ h2.title { text-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 38%, transparen
 @media (max-width: 960px) { .deco3d { display: none; } }
 html.lite .deco3d { display: none; }
 @media (prefers-reduced-motion: reduce) { .cube, .ring { animation: none; } }
+
+/* ===== v13: phone motion layer (class "mfx" is added by MobileFX on touch devices) ===== */
+.deco3d.l { right: auto; left: 2%; }
+
+/* 3D scroll reveals */
+html.mfx .m3d { opacity: 0; transform: perspective(720px) rotateX(24deg) rotateY(var(--ry0, 0deg)) translateY(48px) scale(.9); transform-origin: 50% 100%;
+  transition: transform .9s var(--ease), opacity .7s ease; transition-delay: var(--d, 0ms); }
+html.mfx .m3d.in { opacity: 1; transform: none; }
+html.mfx h2.title.m3d { transform: perspective(720px) rotateX(-40deg) translateY(30px); transform-origin: 0 100%; }
+html.mfx h2.title.m3d.in { transform: none; }
+
+/* photo: tilt + glare + depth while scrolling */
+html.mfx .tilt3d .photo { transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .2s ease-out; }
+html.mfx .photo::after { display: block; }
+html.mfx .photo-wrap { touch-action: pan-y; transform: translate3d(0, calc(var(--hs, 0) * -28px), 0) scale(calc(1 - var(--hs, 0) * .07)); }
+html.mfx .gyro { display: block; }
+html.mfx .aurora { display: block; opacity: .55; }
+html.mfx .chip { animation: chipfloat 5s ease-in-out infinite alternate; }
+html.mfx .chip-b { animation-delay: -1.7s; animation-duration: 6s; } html.mfx .chip-c { animation-delay: -3.1s; animation-duration: 5.5s; }
+@keyframes chipfloat { from { transform: translate3d(0, 0, 0) rotate(-1.5deg); } to { transform: translate3d(0, -9px, 0) rotate(1.5deg); } }
+
+/* floating cube on phones */
+html.mfx .deco3d { display: block; opacity: .5; transform: scale(.62); transform-origin: top right; right: 1%; top: 0; }
+html.mfx .deco3d.l { transform-origin: top left; left: 1%; right: auto; }
+
+/* tap pulse */
+.tap-layer { position: fixed; inset: 0; z-index: 480; pointer-events: none; overflow: hidden; }
+.tap-layer span { position: absolute; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); animation: tappulse .6s var(--ease) forwards; }
+@keyframes tappulse { from { transform: scale(.15); opacity: .9; } to { transform: scale(1); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { html.mfx .m3d { opacity: 1; transform: none; transition: none; } html.mfx .chip { animation: none; } }

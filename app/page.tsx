@@ -14,6 +14,7 @@ import Footer from "../components/Footer";
 import ProjectDetail from "../components/ProjectDetail";
 import MobileBar from "../components/MobileBar";
 import GlobalTilt from "../components/GlobalTilt";
+import MobileFX from "../components/MobileFX";
 
 export default function Home() {
   return (
@@ -38,6 +39,7 @@ export default function Home() {
       <Footer />
       <MobileBar />
       <GlobalTilt />
+      <MobileFX />
     </>
   );
 }

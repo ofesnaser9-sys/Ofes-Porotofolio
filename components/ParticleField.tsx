@@ -16,7 +16,7 @@ export default function ParticleField() {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lite = root.classList.contains("lite");
     const dpr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 2);
-    const COUNT = lite ? 46 : 110;
+    const COUNT = lite ? 62 : 110;
     const LINK = lite ? 0.5 : 0.46;
 
     const pts: P[] = Array.from({ length: COUNT }, () => ({
